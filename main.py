@@ -77,6 +77,16 @@ def main() -> int:
             f"expected {expected_sha256}"
         )
 
+    # Cross-check against the shipped entry.txt: the program and the
+    # repository must agree on the entry text; fail loudly on drift.
+    here = os.path.dirname(os.path.abspath(__file__))
+    shipped = os.path.join(here, "entry.txt")
+    if os.path.exists(shipped):
+        with open(shipped, "rb") as handle:
+            shipped_data = handle.read()
+        if shipped_data != encoded:
+            return fail("shipped entry.txt differs from the embedded entry")
+
     print(f"wrote {output_path} ({actual_size} bytes, sha256 {actual_sha256})")
     return 0
 
