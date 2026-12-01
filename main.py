@@ -51,6 +51,10 @@ def main() -> int:
         )
     if not text.strip():
         return fail("entry is only whitespace")
+    if text != text.strip():
+        return fail("entry has leading or trailing whitespace")
+    if any(ord(ch) < 32 for ch in text):
+        return fail("entry contains control characters")
 
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     output_path = os.path.join(output_dir, "entry.txt")
